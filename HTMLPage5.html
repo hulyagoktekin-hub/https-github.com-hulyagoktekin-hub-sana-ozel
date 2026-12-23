@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sana Özel 🌼</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 12px;
+            overflow-x: hidden;
+            background: radial-gradient(circle,#a52b56,#54103e 65%,#19051f);
+            font-family: Georgia,serif;
+            color: white;
+            text-align: center
+        }
+
+        h1 {
+            font-style: italic;
+            font-size: clamp(22px,7vw,30px);
+            line-height: 1.3;
+            margin: 0
+        }
+
+        .bouquet canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        .sub {
+            color: #ffd6df
+        }
+
+        .bouquet {
+            position: relative;
+            width: min(100%,43vh,450px);
+            aspect-ratio: 3/4;
+            margin: 8px auto 16px;
+            filter: drop-shadow(0 14px 22px #0008);
+            animation: in 1.4s ease backwards
+        }
+
+        @keyframes in {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.8)
+            }
+        }
+
+        button {
+            background: #e51e50;
+            color: white;
+            border: 0;
+            border-radius: 30px;
+            padding: 14px 28px;
+            font: 17px Georgia,serif;
+            cursor: pointer
+        }
+
+        dialog {
+            width: 85%;
+            max-width: 450px;
+            margin: auto;
+            padding: 28px 22px;
+            border: 0;
+            border-radius: 20px;
+            background: #fffaf3;
+            color: #77605a;
+            text-align: center
+        }
+
+            dialog::backdrop {
+                background: #000a
+            }
+
+            dialog h2 {
+                color: #bd5267;
+                font-weight: normal
+            }
+
+            dialog p {
+                line-height: 1.8;
+                font-size: 17px
+            }
+    </style>
+</head>
+<body>
+    <main>
+        <p class="sub">Kalbimden sana...</p>
+        <div class="bouquet"><canvas id="back" width="600" height="800"></canvas><canvas id="mid" width="600" height="800"></canvas><canvas id="front" width="600" height="800"></canvas></div>
+        <button onclick="document.getElementById('msg').showModal()">Sana bir mesajım var ❤️</button>
+    </main>
+    <dialog id="msg">
+        <h2>Sana, kalbimin en güzel yerine</h2>
+        <p>Bu papatyaların her biri, sana duyduğum sevgiden bir parça taşıyor. İyi ki varsın; kalbimin en güzel yeri hep senin.</p>
+        <form method="dialog"><button>Sevgiyle kapat ❤️</button></form>
+    </dialog>
+    <script>
+
+let n=7;const rnd=(a=0,b=1)=>a+(b-a)*((n=(n*9301+49297)%233280)/233280);
+const B=document.getElementById("back").getContext("2d"),F=document.getElementById("front").getContext("2d");
+const shape=(g,pts,fill)=>{g.beginPath();pts.forEach((p,i)=>g[i?"lineTo":"moveTo"](p[0],p[1]));g.closePath();
+ g.shadowColor="#0006";g.shadowBlur=12;g.fillStyle=fill;g.fill();g.shadowColor="transparent";};
+const paper=(g,a,b)=>{const l=g.createLinearGradient(0,0,600,800);l.addColorStop(0,a);l.addColorStop(1,b);return l;};
+
+// Arkadaki kahverengi kâğıtlar
+[[[5,120],[95,55],[300,400]],[[40,75],[165,20],[320,330]],[[190,95],[275,22],[390,260]],[[300,110],[390,38],[470,300]],
+ [[380,120],[495,75],[480,330]],[[420,150],[560,165],[430,400]],[[440,230],[598,190],[440,440]],[[420,300],[595,330],[360,480]],
+ [[0,120],[120,90],[520,200],[570,360],[500,450],[340,510],[170,470],[60,340]]].forEach((p,i)=>shape(B,p,paper(B,i%2?"#8b7268":"#77605a","#4f3d38")));
+
+// İnce yeşillikler
+const sprig=(x,y,a,len)=>{B.save();B.translate(x,y);B.rotate(a);B.strokeStyle=`hsl(${rnd(95,130)},35%,${rnd(16,32)}%)`;
+ B.lineWidth=1.6;B.beginPath();B.moveTo(0,0);B.lineTo(0,-len);
+ for(let t=8;t<len;t+=5){B.moveTo(0,-t);B.lineTo(rnd(-16,16),-t-rnd(6,15));}B.stroke();B.restore();};
+for(let i=0;i<130;i++)sprig(rnd(130,230),rnd(230,400),rnd(-2,-.2),rnd(50,120));
+for(let i=0;i<45;i++)sprig(rnd(180,440),rnd(120,220),rnd(-.8,.8),rnd(60,130));
+for(let i=0;i<55;i++)sprig(rnd(390,470),rnd(220,420),rnd(.3,1.9),rnd(50,115));   // sağ taraf
+
+// Buketin çevresinden taşan geniş yapraklar
+for(let i=0;i<60;i++){
+ const a=i/60*6.283,x=308+Math.cos(a)*rnd(175,215),y=285+Math.sin(a)*rnd(140,180);
+ B.save();B.translate(x,y);B.rotate(a+1.57+rnd(-.5,.5));
+ const L=rnd(30,55);
+ B.shadowColor="#0005";B.shadowBlur=6;B.fillStyle=`hsl(${rnd(95,125)},45%,${rnd(18,34)}%)`;
+ B.beginPath();B.moveTo(0,0);B.quadraticCurveTo(-L*.4,-L*.55,0,-L);B.quadraticCurveTo(L*.4,-L*.55,0,0);B.fill();
+ B.shadowColor="transparent";B.strokeStyle="#8fbf6a66";B.beginPath();B.moveTo(0,0);B.lineTo(0,-L*.85);B.stroke();
+ B.restore();
+}
+
+// Papatya
+const daisy=(B,x,y,R,tilt,turn)=>{
+ B.save();B.translate(x,y);B.rotate(turn);B.scale(1,tilt);
+ B.shadowColor="#0005";B.shadowBlur=9;B.shadowOffsetY=3;
+ for(let k=0;k<2;k++){const c=k?15:19;
+  for(let i=0;i<c;i++){
+   B.save();B.rotate(i*6.283/c+k*.17+rnd(-.1,.1));
+   const L=R*(k?.82:1)*rnd(.88,1.08),W=R*.13;
+   const l=B.createLinearGradient(0,0,0,-L);l.addColorStop(0,"#c9cdb4");l.addColorStop(.45,k?"#fff":"#eef0ea");l.addColorStop(1,"#fff");
+   B.fillStyle=l;B.beginPath();B.moveTo(0,0);
+   B.bezierCurveTo(-W*1.5,-L*.45,-W,-L*1.04,0,-L*.96);
+   B.bezierCurveTo(W,-L*1.04,W*1.5,-L*.45,0,0);B.fill();
+   B.restore();
+  }}
+ const c=B.createRadialGradient(-R*.08,-R*.08,1,0,0,R*.3);
+ c.addColorStop(0,"#e4e05a");c.addColorStop(.6,"#b4b41e");c.addColorStop(1,"#77790f");
+ B.fillStyle=c;B.beginPath();B.arc(0,0,R*.27,0,6.283);B.fill();
+ B.shadowColor="transparent";
+ for(let i=1;i<60;i++){const r=R*.25*Math.sqrt(i/60),a=i*2.4;
+  B.fillStyle=i%2?"#e8e266":"#8f9014";B.beginPath();B.arc(Math.cos(a)*r,Math.sin(a)*r,R*.022,0,6.283);B.fill();}
+ B.restore();
+};
+
+// Arka sıradaki, sonra öndeki papatyalar
+const list=[];
+for(let i=0;i<150;i++){const a=rnd(0,6.283),r=Math.sqrt(rnd());
+ list.push([308+Math.cos(a)*r*205,280+Math.sin(a)*r*165,rnd(34,46),rnd(.55,.95),rnd(-.8,.8)]);}
+[[190,125],[272,160],[150,233],[118,200],[225,281],[180,317],[215,355],[272,385],[320,338],[273,426],[386,304],[447,320],[443,405],[182,385],[362,455],[405,425],[365,370],[130,297],[490,310],[230,215],[345,135],[430,195],[325,200],[370,215],[345,245]]
+ .forEach(([x,y])=>list.push([x,y,rnd(40,48),rnd(.75,1),rnd(-.4,.4)]));
+
+// Çiçekler tek tek süzülerek bukete girer
+const sprite=(size,draw)=>{const c=document.createElement("canvas");c.width=c.height=size;draw(c.getContext("2d"));return c;};
+const flowers=list.map(([x,y,R,t,a])=>({x,y,size:R*2.6,img:sprite(Math.ceil(R*2.6),g=>daisy(g,R*1.3,R*1.3,R,t,a))}));
+flowers.forEach((f,i)=>{
+ f.start=600+(i<150?i*40:6000+(i-150)*280);
+ f.fx=rnd(-80,680);f.fy=rnd(-200,-60);f.spin=rnd(-3,3);
+});
+
+const M=document.getElementById("mid").getContext("2d");
+let t0;
+const put=(g,f,p)=>{
+ const e=1-(1-p)**3, k=1.5-.5*e;
+ g.save();g.translate(f.fx+(f.x-f.fx)*e,f.fy+(f.y-f.fy)*e);g.rotate(f.spin*(1-e));g.globalAlpha=Math.min(1,p*3);
+ g.drawImage(f.img,-f.size*k/2,-f.size*k/2,f.size*k,f.size*k);g.restore();
+};
+function play(now){
+ t0??=now;
+ M.clearRect(0,0,600,800);
+ let done=true;
+ for(const f of flowers){
+  const p=Math.max(0,Math.min(1,(now-t0-f.start)/1100));
+  if(p<1)done=false;
+  if(p>0)put(M,f,p);
+ }
+ if(!done)requestAnimationFrame(play);
+ else setTimeout(()=>{t0=undefined;requestAnimationFrame(play);},10000);   // 10 saniye sonra baştan
+}
+requestAnimationFrame(play);
+
+// Öndeki sargı
+shape(F,[[135,455],[260,478],[380,465],[510,438],[345,520],[200,500]],paper(F,"#8b7268","#5c4842"));
+shape(F,[[180,490],[345,515],[318,620],[295,798],[132,792],[128,755],[32,715],[100,600]],paper(F,"#8a726a","#4a3934"));
+shape(F,[[180,490],[245,505],[132,792],[128,755],[32,715],[100,600]],"#6d5751cc");
+
+// File kurdele
+const band=(p,w)=>{const path=new Path2D();path.moveTo(p[0],p[1]);path.bezierCurveTo(...p.slice(2));
+ F.lineCap="butt";
+ F.shadowColor="#0005";F.shadowBlur=6;F.strokeStyle="#e8d2ae";F.lineWidth=w;F.stroke(path);F.shadowColor="transparent";
+ F.strokeStyle="#8a6c58";F.lineWidth=w-6;F.setLineDash([5,3]);F.stroke(path);
+ F.strokeStyle="#f3e3c4";F.lineWidth=2;F.setLineDash([]);F.stroke(path);};
+band([262,535,150,560,100,610,92,720],22);
+band([262,540,180,560,150,640,195,680],22);
+band([268,545,230,600,190,690,218,772],24);
+band([290,545,320,620,300,680,352,760],22);
+band([268,532,150,460,150,590,268,540],24);
+band([272,532,390,460,400,590,272,540],24);
+band([268,532,200,490,330,480,276,540],20);
+    </script>
+</body>
+</html>
